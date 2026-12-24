@@ -16,3 +16,4 @@ prompt = "hello shvan how are you hello shvan how are youhello shvan how are you
 gemini.generate_response(prompt)
 gemini.generate_response(prompt)
 gemini.generate_response(prompt)
+print(gemini)

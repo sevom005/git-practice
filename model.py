@@ -7,7 +7,9 @@ load_dotenv()
 
 api_key_server = os.getenv("API_KEY")
 
-# ---                                       Parent Class
+
+
+# ---                                       Parent Class               **************
 class BaseAIModel(ABC):
     def __init__(self, name):
         self.name = name
@@ -18,6 +20,8 @@ class BaseAIModel(ABC):
     def generate_response(self, text):
         pass
 
+    def __str__(self):
+        return f"Model Name is {self.name} Price for 1000 Token is {self.token_price}$"
 
     # --                                   nOfRequest
     @property
@@ -45,7 +49,9 @@ class BaseAIModel(ABC):
             print("The Total cost can't be smaller than 0")
 
 
-# ---                                        Child Class
+
+
+# ---                                        Child Class                   *********
 class CloudModel(BaseAIModel):
     def __init__(self, name, api_key_obj, token_price_per1000=2.5):
         super().__init__(name)
