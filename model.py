@@ -20,8 +20,6 @@ class BaseAIModel(ABC):
     def generate_response(self, text):
         pass
 
-    def __str__(self):
-        return f"Model Name is {self.name} Price for 1000 Token is {self.token_price}$"
 
     # --                                   nOfRequest
     @property
@@ -61,7 +59,7 @@ class CloudModel(BaseAIModel):
         
     # --                        Estamaiting the prompt's tokens Value.
     def estimate_tokens(self, text):
-        self.token = len(text.split())
+        token = len(text.split())
         price_current_prompt = (self.token/1000) * self.token_price
         return price_current_prompt
 
@@ -70,7 +68,7 @@ class CloudModel(BaseAIModel):
         if self.__api_key == api_key_server:
 
             # calling the Estamating Function.
-            self.estimated_value = self.estimate_tokens(text)
+            estimated_value = self.estimate_tokens(text)
 
             # counting The Requests and Addition the Cost.
             self.nOfRequest += 1
@@ -82,4 +80,8 @@ class CloudModel(BaseAIModel):
             print(f"You have sent ({self.nOfRequest}) Request and total cost is ({self.tOfCost})$\n")
 
         else:
-            print(f"The API_KEY({self.__api_key}) is wrong with that ({api_key_server})")
+            print(f"Invalid API key")
+
+
+        def __str__(self):
+            return f"Model Name is {self.name} Price for 1000 Token is {self.token_price}$"
